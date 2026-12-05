@@ -1719,7 +1719,7 @@ addEventListener('hashchange',route);route();
     btn(U.o?'Style ×':'Style +',U.o,function(){U.o=!U.o;build()},'t','Style');if(!U.o)return;sep();
     [['Pop',0],['Contemporain',2]].forEach(function(d){var n=d[0],g=d[1];btn(n,U.g==g,function(){U.g=g;U.p=PAL.findIndex(function(o){return o.g==g});U.f=FT.findIndex(function(o){return o.g==g});apply();build()},'t','Direction '+n)});
     sep();PAL.forEach(function(o,i){if(o.g==U.g)btn('',U.p==i,function(){U.p=i;apply();build()},'','Palette '+o.n,'background:linear-gradient(135deg,'+o.p+' 50%,'+o.s+' 50%)')});
-    sep();FT.forEach(function(o,i){if(o.g==U.g)btn('Aa',U.f==i,function(){U.f=i;apply();build()},'t aa','Typographie '+o.n,'font-family:'+o.d)});
+    
     
   }
   apply();build();
