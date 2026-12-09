@@ -1189,6 +1189,7 @@ body:has(#pl:not([hidden])) .pal,body:has(#pz.on) .pal{z-index:600}
         <label>Adresse postale<input name="adr" autocomplete="street-address" required placeholder="12 rue des Lilas, 75000 Paris"></label>
         <div class="hp" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label>Ne pas remplir<input name="site" tabindex="-1" autocomplete="off"></label></div>
         <div><button class="btn k" type="submit">Devenir membre</button></div>
+        <p class="mono" style="margin:.8rem 0 0;font-size:.75rem;opacity:.75">Vos informations servent uniquement à gérer votre adhésion. Elles ne sont pas transmises à des tiers.</p>
         <p id="fe" class="mono" role="alert" hidden style="margin:.8rem 0 0"></p>
       </form>
       <p id="ok" class="mono" role="status"></p>
@@ -1256,7 +1257,7 @@ body:has(#pl:not([hidden])) .pal,body:has(#pz.on) .pal{z-index:600}
   <div class="mc" id="mcard"></div>
   <p id="mtxt"></p>
   <div id="mpay" hidden><label class="mpa" id="mpal" hidden>Montant de votre contribution (150 € minimum)<input id="mpam" type="number" min="150" step="10" value="150" inputmode="numeric"></label><button type="button" class="btn k" id="mpb">Payer ma cotisation</button><p class="mpn mono" id="mpn"></p></div>
-  <p class="mn mono">Maquette : l’inscription n’est pas encore reliée.</p>
+  <p class="mn mono" id="mmq">Maquette : l’inscription n’est pas encore reliée.</p>
   <button type="button" class="btn k" id="mx">Retour au site</button>
 </div></div>
 <script>
@@ -1632,13 +1633,14 @@ addEventListener('hashchange',route);route();
   [].forEach.call(document.querySelectorAll('.cart'),function(c){function pick(){f.statut.value=c.dataset.st;stu()}c.addEventListener('click',pick);c.addEventListener('keydown',function(e){if(e.key=='Enter'||e.key==' '){e.preventDefault();pick()}})});
   f.nom.addEventListener('input',function(){var n=f.nom.value.trim()||'Marie Dupont';[].forEach.call(document.querySelectorAll('.cmN'),function(x){x.textContent=n})});stu();
   var FORM_URL=window.CSAN_URL||'',NUM='';function envoi(cb){var b=f.querySelector('button[type=submit]');b.disabled=true;var p=new URLSearchParams({statut:f.statut.value,civ:f.civ.value,nom:f.nom.value.trim(),mail:f.mail.value.trim(),adr:f.adr.value.trim(),num:NUM});fetch(FORM_URL,{method:'POST',body:p}).then(function(r){return r.text()}).then(function(t){b.disabled=false;var q=/^ok:(\d+)/.exec(t);if(!q){cb(false);return}NUM=('0000'+q[1]).slice(-4);cb(true)},function(){b.disabled=false;cb(false)})} function err(){var x=$('fe');x.hidden=false;x.textContent='L’envoi n’a pas abouti. Réessayez dans un instant ou écrivez-nous à clubsanparis@gmail.com.'} f.addEventListener('submit',function(e){e.preventDefault();if(f.site&&f.site.value)return;$('fe').hidden=true;if(!FORM_URL){NUM=('000'+(Math.floor(Math.random()*900)+1)).slice(-4);pay();return}envoi(function(ok){if(ok)pay();else err()})}); var PRIX={pensionnaire:20,societaire:50,mecene:150};
+  function confet(){var c=['#ff2a1a','#ffb3d1','#fff','#ffd84a','#4a72ff'],h=document.createElement('div');h.setAttribute('aria-hidden','true');h.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:99999;overflow:hidden';for(var i=0;i<90;i++){var p=document.createElement('i'),w=6+Math.random()*8;p.style.cssText='position:absolute;top:-20px;left:'+Math.random()*100+'%;width:'+w+'px;height:'+w*.55+'px;background:'+c[i%5]+';transition:transform '+(2+Math.random()*2)+'s cubic-bezier(.2,.6,.4,1),opacity 4s;opacity:1';h.appendChild(p);(function(p){setTimeout(function(){p.style.transform='translate('+(Math.random()*160-80)+'px,'+(innerHeight+40)+'px) rotate('+Math.random()*900+'deg)';p.style.opacity='.0'},30+Math.random()*500)})(p)}document.body.appendChild(h);setTimeout(function(){h.remove()},4800)}
   function pay(){var st=f.statut.value,full=f.nom.value.trim(),sel=document.querySelector('.cart.sel')||document.querySelector('.cart'),cl=sel.cloneNode(true);
     cl.removeAttribute('tabindex');cl.removeAttribute('role');cl.classList.add('sel');var num=NUM||'····';[].forEach.call(cl.querySelectorAll('.cm-bot span'),function(x,i){x.textContent=i?'N° '+num:(f.civ.value?f.civ.value+' ':'')+full});
     var m=$('merci');$('mt').textContent='Dernière étape, '+(full.split(' ')[0]||'')+'.';$('mcard').innerHTML='';$('mcard').appendChild(cl);
     $('mtxt').textContent=st=='mecene'?'Choisissez le montant de votre contribution. Dès qu’elle est reçue, votre carte vous est remise.':'Votre cotisation : '+PRIX[st]+'\u00a0€ par an. Dès qu’elle est reçue, votre carte numérotée vous est remise.';
-    $('mpal').hidden=st!='mecene';$('mpay').hidden=false;var url=(window.CSAN_PAY||{})[st];$('mpn').textContent=url?'Paiement sécurisé. Vous reviendrez ici ensuite.':'Maquette : le paiement n’est pas encore relié. Ce bouton mène alors directement à la carte.';
+    $('mpal').hidden=st!='mecene';var url=(window.CSAN_PAY||{})[st],rec=!url&&!!FORM_URL;$('mpay').hidden=rec;$('mmq').hidden=!!FORM_URL;if(rec){$('mt').textContent='Bienvenue, '+(full.split(' ')[0]||'')+' !';$('mtxt').textContent=({pensionnaire:'Le public vous attend au premier rang.',societaire:'Votre fauteuil est réservé dans l’hémicycle.',mecene:'Molière vous doit une dédicace.'}[st]||'')+' Vous êtes le numéro '+num+'. Un e-mail de confirmation vient de vous être envoyé, avec les modalités de règlement.'}else $('mpn').textContent=url?'Paiement sécurisé. Vous reviendrez ici ensuite.':'Maquette : le paiement n’est pas encore relié. Ce bouton mène alors directement à la carte.';
     $('mpb').onclick=function(){if(url){location.href=url;return}fin()};
-    m.dataset.st=st;m.hidden=false;document.body.style.overflow='hidden';$('mx').focus()}
+    m.dataset.st=st;m.hidden=false;document.body.style.overflow='hidden';$('mx').focus();if(rec){confet();f.reset();stu()}}
   function fin(){$('mpay').hidden=true;var full=f.nom.value.trim(),n=full.split(' ')[0]||'',sel=document.querySelector('.cart.sel')||document.querySelector('.cart'),cl=sel.cloneNode(true);
     cl.removeAttribute('tabindex');cl.removeAttribute('role');cl.classList.add('sel');
     var num=NUM||('000'+(Math.floor(Math.random()*900)+1)).slice(-4);NUM='';[].forEach.call(cl.querySelectorAll('.cm-bot span'),function(s,i){s.textContent=i?'N° '+num:(f.civ.value?f.civ.value+' ':'')+full});
