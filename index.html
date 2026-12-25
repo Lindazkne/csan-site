@@ -1735,7 +1735,7 @@ addEventListener('hashchange',route);route();
   function ouvrirPay(){var st=f.statut.value;$('apst').textContent=({pensionnaire:'Pensionnaire',societaire:'Sociétaire',mecene:'Mécène'})[st]+' · '+(st=='mecene'?'à partir de 150\u00a0€':PRIX[st]+'\u00a0€ par an');$('apay').hidden=false;f.closest('.jg').classList.add('pay');
     if(!window._ascL){window._ascL=1;var sc=document.createElement('script');sc.src='https://club-des-societaires-de-l-assemblee-nationale.assoconnect.com/public/build/js/iframe.js';document.body.appendChild(sc)}
     $('apay').scrollIntoView({behavior:'smooth',block:'start'});var T0=Date.now()-60000,k=0;clearInterval(window._gt);
-    window._gt=setInterval(function(){if(++k>300||$('apay').hidden||!window.CSAN_ADH){clearInterval(window._gt);return}fetch(window.CSAN_ADH+'?type=paiement&depuis='+T0).then(function(r){return r.json()}).then(function(d){if(d&&d.n){fermerPay();window.csanCarte(d)}}).catch(function(){})},6000)}
+    window._gt=setInterval(function(){if(++k>300||$('apay').hidden||!window.CSAN_ADH){clearInterval(window._gt);return}window.csanPaye=function(d){if(d&&d.n&&!$('apay').hidden){fermerPay();window.csanCarte(d)}};var sc2=document.createElement('script');sc2.src=window.CSAN_ADH+'?type=paiement&depuis='+T0+'&cb=csanPaye&_='+Date.now();sc2.onload=sc2.onerror=function(){sc2.remove()};document.head.appendChild(sc2)},6000)}
   $('apb').addEventListener('click',fermerPay);
   function charge(u){return new Promise(function(ok,ko){var sc=document.createElement('script');sc.src=u;sc.onload=ok;sc.onerror=ko;document.head.appendChild(sc)})}
   function cartePdF(cl,n){var b=$('mdl');b.disabled=true;
