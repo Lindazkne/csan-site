@@ -194,8 +194,8 @@ select:focus-visible{outline:0;border-bottom-width:4px}
 label small{opacity:.7;font-size:.78rem;margin-top:.2rem}
 input:focus-visible{outline:0;border-bottom-width:4px}
 #merci{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:1.5rem;overflow:auto;background:var(--p);color:var(--ink);text-align:center}
-#merci[hidden]{display:none}#merci[data-st=pensionnaire]{background:var(--s)}#merci[data-st=societaire]{background:var(--p)}#merci[data-st=societaire] #mx{background:var(--s);color:var(--ink)}#merci[data-st=pensionnaire] #mx{background:var(--p);color:var(--ink)}
-#merci[data-st=mecene]{background:var(--p);color:var(--ink)}#merci[data-st=mecene] h2{color:var(--ink)}#merci[data-st=mecene] #mx{background:var(--s);color:var(--ink)}#merci[data-st=mecene] .cart{box-shadow:0 .8rem 2.4rem rgba(0,0,0,.45)}
+#merci[hidden]{display:none}#merci[data-st=pensionnaire]{background:var(--a)}#merci[data-st=societaire]{background:#fff}#merci[data-st=societaire] #mx{background:var(--p);color:var(--ink)}#merci[data-st=pensionnaire] #mx{background:var(--s);color:var(--ink)}
+#merci[data-st=mecene]{background:#2a2a2d;color:#f4efe4}#merci[data-st=mecene] h2{color:#f4efe4}#merci[data-st=mecene] #mx{background:var(--s);color:var(--ink)}#merci[data-st=mecene] .cart{box-shadow:0 .8rem 2.4rem rgba(0,0,0,.45)}
 #merci .mi{display:grid;gap:1.4rem;justify-items:center;max-width:36rem;width:100%}
 #merci h2{font-size:clamp(2rem,5vw,3.6rem);line-height:1.05;margin:0;font-weight:600;letter-spacing:-.01em}#merci .mi{max-width:min(92vw,54rem)}#merci h2{width:100%;text-wrap:balance}#merci .mi>p{max-width:36rem}#merci #mtxt{max-width:none}#merci #mtxt span{display:block}#merci #mtxt i{font-style:normal;display:inline-block}#merci .mdlw{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center;margin:0;max-width:none}
 #merci p{margin:0;font-size:1.15rem;line-height:1.5}
@@ -244,7 +244,7 @@ body[data-s] #v-troupe .ph h1{max-width:none;font-size:clamp(2rem,4.4vw,3.8rem);
 .cart[data-st=mecene] .cm-w{color:#d9b866}.cart[data-st=mecene] .cm-w i{background:#d9b866}
 .cart[data-st=mecene] .cm-top .mono,.cart[data-st=mecene] .cm-bot{color:#d9b866}
 .cart[data-st=mecene] .cm-k{color:#e9d9ab;opacity:.9}
-.cart[data-st=mecene] .cm-mid b{font-family:Ballet,"Monsieur La Doulaise","Pinyon Script","Snell Roundhand","Apple Chancery",cursive;font-style:normal;font-weight:400;text-transform:none;letter-spacing:0;font-size:2.6rem;line-height:1;color:#d9b866}
+.cart[data-st=mecene] .cm-mid b{margin-top:.45em;font-family:Ballet,"Monsieur La Doulaise","Pinyon Script","Snell Roundhand","Apple Chancery",cursive;font-style:normal;font-weight:400;text-transform:none;letter-spacing:0;font-size:2.6rem;line-height:1;color:#d9b866}
 
 .giant{font-size:clamp(7rem,34vw,28rem);line-height:.74;color:transparent;-webkit-text-stroke:1.5px var(--ink);text-align:center;white-space:nowrap;overflow:hidden;margin:0;padding-top:2rem;user-select:none}
 footer{padding:1rem 0 5rem;color:var(--muted)}
@@ -1249,8 +1249,8 @@ body:has(#pl:not([hidden])) .pal,body:has(#pz.on) .pal{z-index:600}
   <div class="ph" style="background:var(--p)"><div class="wrap"><a class="back" href="#accueil">← Accueil</a><h1>Rejoignez le club</h1></div></div>
   <div class="pb"><div class="wrap jg">
     <div>
-      <p id="rjp">Choisissez votre formule. Vous réglerez votre cotisation juste en dessous, sur le formulaire sécurisé du club, puis une petite surprise vous attendra.</p>
-      <form id="f" class="fpay">
+      <p id="rjp">Choisissez votre formule et remplissez vos informations. Vous réglerez ensuite votre cotisation sur le formulaire sécurisé du club, puis une petite surprise vous attendra.</p>
+      <form id="f">
         <label>Je souhaite devenir membre du Club des Sociétaires de l’Assemblée nationale en tant que
           <select name="statut" id="st">
             <option value="pensionnaire">Pensionnaire</option>
@@ -1260,9 +1260,9 @@ body:has(#pl:not([hidden])) .pal,body:has(#pz.on) .pal{z-index:600}
         </label>
         <p class="mono" id="sdh" style="margin:-.4rem 0 .8rem;font-size:.78rem"></p>
         <fieldset class="civ"><legend>Civilité</legend><div><label><input type="radio" name="civ" value="M."><span>M.</span></label><label><input type="radio" name="civ" value="Mme"><span>Mme</span></label><label><input type="radio" name="civ" value="Mlle"><span>Mlle</span></label></div></fieldset>
-        <label>Prénom et nom<input name="nom" autocomplete="name" placeholder="Marie Dupont"></label>
-        <label>Adresse e-mail<input name="mail" type="email" autocomplete="email" placeholder="marie@exemple.fr"></label>
-        <label>Adresse postale<input name="adr" autocomplete="street-address" placeholder="12 rue des Lilas, 75000 Paris"></label>
+        <label>Prénom et nom<input name="nom" autocomplete="name" placeholder="Marie Dupont" required></label>
+        <label>Adresse e-mail<input name="mail" type="email" autocomplete="email" placeholder="marie@exemple.fr" required></label>
+        <label>Adresse postale<input name="adr" autocomplete="street-address" placeholder="12 rue des Lilas, 75000 Paris" required></label>
         <div class="hp" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label>Ne pas remplir<input name="site" tabindex="-1" autocomplete="off"></label></div>
         <div><button class="btn k" type="submit">Devenir membre</button></div>
         <p class="mono" style="margin:.8rem 0 0;font-size:.75rem;opacity:.75">Vos informations servent uniquement à gérer votre adhésion. Elles ne sont pas transmises à des tiers.</p>
@@ -1711,10 +1711,10 @@ addEventListener('hashchange',route);route();
   f.statut.addEventListener('change',stu);
   [].forEach.call(document.querySelectorAll('.cart'),function(c){function pick(){f.statut.value=c.dataset.st;stu()}c.addEventListener('click',pick);c.addEventListener('keydown',function(e){if(e.key=='Enter'||e.key==' '){e.preventDefault();pick()}})});
   f.nom.addEventListener('input',function(){var n=f.nom.value.trim()||'Marie Dupont';[].forEach.call(document.querySelectorAll('.cmN'),function(x){x.textContent=n})});stu();
-  var FORM_URL=window.CSAN_ADH||'',NUM='';function envoi(cb){var b=f.querySelector('button[type=submit]');b.disabled=true;var d={statut:f.statut.value,civ:f.civ.value,nom:f.nom.value.trim(),mail:f.mail.value.trim(),adr:f.adr.value.trim(),num:NUM,via:'frame'},fin=false,fr=document.createElement('iframe'),fm=document.createElement('form'),tm;fr.name='csanfr'+Date.now();fr.hidden=true;fm.method='POST';fm.action=FORM_URL;fm.target=fr.name;fm.hidden=true;Object.keys(d).forEach(function(k){var x=document.createElement('input');x.type='hidden';x.name=k;x.value=d[k];fm.appendChild(x)});
+  var FORM_URL=window.CSAN_ADH||'',NUM='';function envoi(cb){var b=f.querySelector('button[type=submit]');b.disabled=true;var d={statut:f.statut.value,civ:f.civ.value,nom:f.nom.value.trim(),mail:f.mail.value.trim(),adr:f.adr.value.trim(),num:NUM,via:'frame',pay:'1'},fin=false,fr=document.createElement('iframe'),fm=document.createElement('form'),tm;fr.name='csanfr'+Date.now();fr.hidden=true;fm.method='POST';fm.action=FORM_URL;fm.target=fr.name;fm.hidden=true;Object.keys(d).forEach(function(k){var x=document.createElement('input');x.type='hidden';x.name=k;x.value=d[k];fm.appendChild(x)});
     function done(ok,n){if(fin)return;fin=true;clearTimeout(tm);removeEventListener('message',on);b.disabled=false;setTimeout(function(){fr.remove();fm.remove()},500);if(ok){NUM=('0000'+n).slice(-4)}cb(ok)}
     function on(e){if(!/\.googleusercontent\.com$|^https:\/\/script\.google\.com$/.test(e.origin))return;var q=/^csan:ok:(\d+)$/.exec(String(e.data));if(q)done(true,q[1]);else if(String(e.data)=='csan:err')done(false)}
-    addEventListener('message',on);tm=setTimeout(function(){done(false)},25000);document.body.appendChild(fr);document.body.appendChild(fm);fm.submit()} function err(){var x=$('fe');x.hidden=false;x.textContent='L’envoi n’a pas abouti. Réessayez dans un instant ou écrivez-nous à contact@clubsan.fr.'} f.addEventListener('submit',function(e){e.preventDefault();if(f.site&&f.site.value)return;$('fe').hidden=true;var PU=(window.CSAN_PAY||{})[f.statut.value];if(PU){ouvrirPay();return}if(!FORM_URL){NUM=('000'+(Math.floor(Math.random()*900)+1)).slice(-4);pay();return}envoi(function(ok){if(ok)pay();else err()})}); var PRIX={pensionnaire:20,societaire:50,mecene:150};
+    addEventListener('message',on);tm=setTimeout(function(){done(false)},25000);document.body.appendChild(fr);document.body.appendChild(fm);fm.submit()} function err(){var x=$('fe');x.hidden=false;x.textContent='L’envoi n’a pas abouti. Réessayez dans un instant ou écrivez-nous à contact@clubsan.fr.'} f.addEventListener('submit',function(e){e.preventDefault();if(f.site&&f.site.value)return;$('fe').hidden=true;var PU=(window.CSAN_PAY||{})[f.statut.value];if(PU){if(FORM_URL)envoi(function(){ouvrirPay()});else ouvrirPay();return}if(!FORM_URL){NUM=('000'+(Math.floor(Math.random()*900)+1)).slice(-4);pay();return}envoi(function(ok){if(ok)pay();else err()})}); var PRIX={pensionnaire:20,societaire:50,mecene:150};
   function confet(){var c=['#ff2a1a','#ffb0ea','#fff','#ffd84a','#2f80ff'],h=document.createElement('div');h.setAttribute('aria-hidden','true');h.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:99999;overflow:hidden';for(var i=0;i<90;i++){var p=document.createElement('i'),w=6+Math.random()*8;p.style.cssText='position:absolute;top:-20px;left:'+Math.random()*100+'%;width:'+w+'px;height:'+w*.55+'px;background:'+c[i%5]+';transition:transform '+(2+Math.random()*2)+'s cubic-bezier(.2,.6,.4,1),opacity 4s;opacity:1';h.appendChild(p);(function(p){setTimeout(function(){p.style.transform='translate('+(Math.random()*160-80)+'px,'+(innerHeight+40)+'px) rotate('+Math.random()*900+'deg)';p.style.opacity='.0'},30+Math.random()*500)})(p)}document.body.appendChild(h);setTimeout(function(){h.remove()},4800)}
   function pay(){var st=f.statut.value,full=f.nom.value.trim(),sel=document.querySelector('.cart.sel')||document.querySelector('.cart'),cl=sel.cloneNode(true);
     cl.removeAttribute('tabindex');cl.removeAttribute('role');cl.classList.add('sel');var num=NUM||'····';[].forEach.call(cl.querySelectorAll('.cm-bot span'),function(x,i){x.textContent=i?'N° '+num:(f.civ.value?f.civ.value+' ':'')+full});
@@ -1752,7 +1752,7 @@ addEventListener('hashchange',route);route();
   function fermerMerci(){$('mdl').hidden=true;$('merci').hidden=true;document.body.style.overflow='';if('speechSynthesis' in window)speechSynthesis.cancel()}
   window.csanCarte=function(d){if(!d||!d.n)return;var st=({pensionnaire:1,societaire:1,mecene:1})[d.st]?d.st:'societaire',pr=(d.nom||'').split(' ')[0]||'',sel=document.querySelector('.cart[data-st="'+st+'"]'),cl=sel.cloneNode(true);cl.removeAttribute('tabindex');cl.removeAttribute('role');cl.classList.add('sel');
     [].forEach.call(cl.querySelectorAll('.cm-bot span'),function(x,i){x.textContent=i?'N° '+d.n:(d.civ?d.civ+' ':'')+(d.nom||'')});
-    var m=$('merci');$('mt').textContent='Bienvenue en tant que '+({pensionnaire:'pensionnaire',societaire:'sociétaire',mecene:'mécène'}[st])+', '+pr+' !';$('mcard').innerHTML='';$('mcard').appendChild(cl);$('mtxt').innerHTML='<span>Merci de votre adhésion.</span><span>Vous êtes le numéro '+d.n+'.</span><span><i>En attendant de recevoir votre carte,</i> <i>voici sa version numérique.</i></span>';$('mdl').hidden=false;$('mdl').onclick=function(){cartePdF(cl,d.n)};
+    var m=$('merci');$('mt').textContent='Bienvenue en tant que '+({pensionnaire:'pensionnaire',societaire:'sociétaire',mecene:'mécène'}[st])+', '+pr+' !';$('mcard').innerHTML='';$('mcard').appendChild(cl);$('mtxt').innerHTML='<span><i>Merci de votre adhésion.</i> <i>Vous êtes le numéro '+d.n+'.</i></span><span><i>En attendant de recevoir votre carte,</i> <i>voici sa version numérique.</i></span>';$('mdl').hidden=false;$('mdl').onclick=function(){cartePdF(cl,d.n)};
     $('mpay').hidden=true;$('mmq').hidden=true;m.dataset.st=st;m.hidden=false;document.body.style.overflow='hidden';$('mx').focus({preventScroll:true});confet();try{if(snd){var dl=applaudir(st)}}catch(e){}};
   window.csanRetour=function(){var d=null;try{d=JSON.parse(localStorage.getItem('csanBv')||'null')}catch(e){}if(!d||!d.n)return;try{localStorage.removeItem('csanBv')}catch(e){}
     var st=d.st,pr=(d.nom||'').split(' ')[0]||'',sel=document.querySelector('.cart[data-st="'+st+'"]')||document.querySelector('.cart'),cl=sel.cloneNode(true);cl.removeAttribute('tabindex');cl.removeAttribute('role');cl.classList.add('sel');
