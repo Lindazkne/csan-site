@@ -196,7 +196,7 @@ input:focus-visible{outline:0;border-bottom-width:4px}
 #merci[hidden]{display:none}#merci[data-st=pensionnaire]{background:var(--s)}#merci[data-st=societaire]{background:var(--a)}#merci[data-st=pensionnaire] #mx,#merci[data-st=societaire] #mx{background:var(--p);color:var(--ink)}
 #merci[data-st=mecene]{background:color-mix(in srgb,var(--p) 42%,#14100e);color:var(--paper)}#merci[data-st=mecene] h2{color:#d9b866}#merci[data-st=mecene] #mx{background:#d9b866;color:#141210}#merci[data-st=mecene] .cart{box-shadow:0 .8rem 2.4rem rgba(0,0,0,.45)}
 #merci .mi{display:grid;gap:1.4rem;justify-items:center;max-width:36rem;width:100%}
-#merci h2{font-size:clamp(2rem,5vw,3.6rem);line-height:1.05;margin:0;font-weight:600;letter-spacing:-.01em}#merci h2{width:min(92vw,54rem);justify-self:center;text-wrap:balance}
+#merci h2{font-size:clamp(2rem,5vw,3.6rem);line-height:1.05;margin:0;font-weight:600;letter-spacing:-.01em}#merci .mi{max-width:min(92vw,54rem)}#merci h2{width:100%;text-wrap:balance}#merci .mi>p{max-width:36rem}
 #merci p{margin:0;font-size:1.15rem;line-height:1.5}
 #merci .mc{width:min(100%,440px);animation:mcin .9s cubic-bezier(.2,1.3,.4,1) both}
 #merci .cart{text-align:left;transform:none!important;opacity:1!important;width:100%;pointer-events:none;box-shadow:0 .8rem 2rem rgba(0,0,0,.18)}
@@ -1335,6 +1335,7 @@ body:has(#pl:not([hidden])) .pal,body:has(#pz.on) .pal{z-index:600}
   <p class="mn mono" id="mmq">Maquette : l’inscription n’est pas encore reliée.</p>
   <button type="button" class="btn k" id="mx">Retour au site</button>
 </div></div>
+<script>window.CSAN_PAY={pensionnaire:'https://club-des-societaires-de-l-assemblee-nationale.assoconnect.com/collect/description/799773-k-rejoindre-le-club-des-societaires-de-l-assemblee-nationale',societaire:'https://club-des-societaires-de-l-assemblee-nationale.assoconnect.com/collect/description/799773-k-rejoindre-le-club-des-societaires-de-l-assemblee-nationale',mecene:'https://club-des-societaires-de-l-assemblee-nationale.assoconnect.com/collect/description/799773-k-rejoindre-le-club-des-societaires-de-l-assemblee-nationale'}</script>
 <script>window.CSAN_ADH='https://script.google.com/macros/s/AKfycbwAx4QGAWiha5WlF4dmkkp_KB-ToiZHtXuXeg7SVoiUMNlS80QjaxtCwVN8Q2FdODE/exec'</script>
 <script>
 (function(){
@@ -1717,7 +1718,7 @@ addEventListener('hashchange',route);route();
     cl.removeAttribute('tabindex');cl.removeAttribute('role');cl.classList.add('sel');var num=NUM||'····';[].forEach.call(cl.querySelectorAll('.cm-bot span'),function(x,i){x.textContent=i?'N° '+num:(f.civ.value?f.civ.value+' ':'')+full});
     var m=$('merci');$('mt').textContent='Dernière étape, '+(full.split(' ')[0]||'')+'.';$('mcard').innerHTML='';$('mcard').appendChild(cl);
     $('mtxt').textContent=st=='mecene'?'Choisissez le montant de votre contribution. Dès qu’elle est reçue, votre carte vous est remise.':'Votre cotisation : '+PRIX[st]+'\u00a0€ par an. Dès qu’elle est reçue, votre carte numérotée vous est remise.';
-    $('mpal').hidden=st!='mecene';var url=(window.CSAN_PAY||{})[st],rec=!url&&!!FORM_URL;$('mpay').hidden=rec;$('mmq').hidden=!!FORM_URL;if(rec){$('mt').textContent='Bienvenue en tant que '+({pensionnaire:'pensionnaire',societaire:'sociétaire',mecene:'mécène'}[st]||st)+', '+(full.split(' ')[0]||'')+' !';$('mtxt').textContent='Vous êtes le numéro '+num+'. Une petite surprise vous attend dans votre boîte mail.'}else $('mpn').textContent=url?'Paiement sécurisé. Vous reviendrez ici ensuite.':'Maquette : le paiement n’est pas encore relié. Ce bouton mène alors directement à la carte.';
+    $('mpal').hidden=true;var url=(window.CSAN_PAY||{})[st],rec=!url&&!!FORM_URL;$('mpay').hidden=rec;$('mmq').hidden=!!FORM_URL;if(rec){$('mt').textContent='Bienvenue en tant que '+({pensionnaire:'pensionnaire',societaire:'sociétaire',mecene:'mécène'}[st]||st)+', '+(full.split(' ')[0]||'')+' !';$('mtxt').textContent='Vous êtes le numéro '+num+'. Une petite surprise vous attend dans votre boîte mail.'}else $('mpn').textContent=url?'Paiement sécurisé sur la page AssoConnect du club.':'Maquette : le paiement n’est pas encore relié. Ce bouton mène alors directement à la carte.';
     $('mpb').onclick=function(){if(url){try{localStorage.setItem('csanBv',JSON.stringify({n:num,st:st,civ:f.civ.value,nom:full,mail:f.mail.value.trim()}))}catch(e){}location.href=url;return}fin()};
     m.dataset.st=st;m.hidden=false;document.body.style.overflow='hidden';$('mx').focus({preventScroll:true});if(rec){confet();f.reset();stu()}}
   function fin(){$('mpay').hidden=true;var full=f.nom.value.trim(),n=full.split(' ')[0]||'',sel=document.querySelector('.cart.sel')||document.querySelector('.cart'),cl=sel.cloneNode(true);
