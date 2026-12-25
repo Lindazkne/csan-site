@@ -1459,7 +1459,7 @@ body:has(#pl:not([hidden])) .pal,body:has(#pz.on) .pal{z-index:600}
   var H={d:[50,50],m:[50,52]},
   N=[
    {l:'Archives',h:'archives',d:[50,88],m:[50,92],w:.48,k:'folder',f:'fa',lp:'32%',v:'La parole est aux archives.'},
-   {l:'L’Assemblée de Molière',h:'projet',d:[50,12],m:[50,15],w:.55,k:'front',f:'fb',lp:'46%',lx:'28%',v:'La parole est à l’Assemblée de Molière.'},
+   {l:'L’Assemblée de Molière',h:'projet',d:[50,12],m:[50,15],w:.55,ox:-.03,oy:-.06,k:'front',f:'fb',lp:'46%',lx:'28%',v:'La parole est à l’Assemblée de Molière.'},
    {l:'Les représentations',h:'representations',d:[30,22],m:[32,24],w:.66,k:'ticket',f:'fc',ln:'Les<br>farces',lx:'12%',lr:'30%',lp:'16%',fsm:.92,v:'La parole est aux représentations.'},
    {l:'Correspondances',h:'correspondances',d:[72,20],m:[70,33],w:1,k:'tel',f:'fd',dk:1,lp:'46%',v:'La parole est aux correspondances.'},
    {l:'Le club',h:'club',d:[88,48],m:[82,52],w:.42,k:'card',f:'fb',lp:'38%',v:'La parole est au club.'},
@@ -1546,7 +1546,7 @@ body:has(#pl:not([hidden])) .pal,body:has(#pz.on) .pal{z-index:600}
         X[i]+=(cxm-X[i])*.03*N[i].w*N[i].w*(W>Hh*1.3?.45:1);Yy[i]+=(cym-Yy[i])*.03*N[i].w*N[i].w;
         for(j=i+1;j<N.length;j++){var dx=X[j]-X[i],dy=Yy[j]-Yy[i],dd=Math.hypot(dx,dy)||1,mn=(Rr[i]+Rr[j])*(W>Hh*1.3?1.34:1.2);if(dd<mn){var ps=mn-dd,wi=N[i].w,wj=N[j].w,si=wj/(wi+wj),sj=wi/(wi+wj);X[i]-=dx/dd*ps*si;Yy[i]-=dy/dd*ps*si;X[j]+=dx/dd*ps*sj;Yy[j]+=dy/dd*ps*sj}}
         X[i]=Math.max(pad+Rr[i],Math.min(W-pad-Rr[i],X[i]));Yy[i]=Math.max(top+Rr[i],Math.min(Hh-pad-Rr[i],Yy[i]))}
-      pos=X.map(function(x,i){return[x,Yy[i]]});
+      var wl=(function(){var w=document.querySelector('.word');return w?w.getBoundingClientRect().left-st.getBoundingClientRect().left:pad})();pos=X.map(function(x,i){var o=N[i],nx=x+W*(mq.matches?0:(o.ox||0));if(o.ox&&!mq.matches)nx=Math.max(nx,wl+Rr[i]);var ny=Yy[i]+Hh*(mq.matches?0:(o.oy||0));return[Math.max(pad+Rr[i],Math.min(W-pad-Rr[i],nx)),Math.max(top+Rr[i],Math.min(Hh-pad-Rr[i],ny))]});
       var m=Math.min(W,Hh);
       N.forEach(function(o,i){o.e.style.setProperty('--d',(Rr[i]*2).toFixed(0)+'px');o.e.style.setProperty('--fs',Math.max(12,Math.min(20,Rr[i]*.15)*(N[i].fsm||1)).toFixed(1)+'px')});
     }
