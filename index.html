@@ -1325,7 +1325,7 @@ body:has(#pl:not([hidden])) .pal,body:has(#pz.on) .pal{z-index:600}
         <div><button class="btn" type="submit" style="background:var(--ink);border-color:var(--ink);color:var(--paper)">Envoyer</button></div>
         <p id="atf-e" class="mono" role="alert" hidden style="margin:0;font-size:.8rem"></p>
       </form>
-      <p id="atf-ok" role="status" hidden>Merci, votre message a bien été envoyé. Nous vous répondrons à l’adresse indiquée.</p>
+      <p id="atf-ok" role="status" hidden>Merci, votre message a bien été envoyé.<br>Nous vous répondrons dans les plus brefs délais à l’adresse indiquée.</p>
       <script>(function(){var f=document.getElementById('atf'),st=document.getElementById('atf-st'),E=document.getElementById('atf-e'),OK=document.getElementById('atf-ok');
       f.addEventListener('change',function(){st.hidden=f.demande.value!=='Accueillir'});
       function err(t){E.hidden=false;E.textContent=t}
@@ -1337,7 +1337,7 @@ body:has(#pl:not([hidden])) .pal,body:has(#pz.on) .pal{z-index:600}
         fr.name='atfr'+Date.now();fr.hidden=true;fm.method='POST';fm.action=U;fm.target=fr.name;fm.hidden=true;
         Object.keys(d).forEach(function(k){var x=document.createElement('input');x.type='hidden';x.name=k;x.value=d[k];fm.appendChild(x)});
         function done(ok){if(fin)return;fin=true;clearTimeout(tm);removeEventListener('message',on);b.disabled=false;setTimeout(function(){fr.remove();fm.remove()},500);
-          if(ok){f.hidden=true;OK.hidden=false}else err('L’envoi n’a pas abouti. Réessayez dans un instant ou écrivez‑nous à contact@clubsan.fr.')}
+          if(ok){f.hidden=true;OK.hidden=false;var pi=f.previousElementSibling;if(pi&&pi.classList.contains('pre'))pi.hidden=true}else err('L’envoi n’a pas abouti. Réessayez dans un instant ou écrivez‑nous à contact@clubsan.fr.')}
         function on(e){if(!/\.googleusercontent\.com$|^https:\/\/script\.google\.com$/.test(e.origin))return;if(/^csan:ok:/.test(String(e.data)))done(true);else if(String(e.data)=='csan:err')done(false)}
         addEventListener('message',on);tm=setTimeout(function(){done(false)},25000);document.body.appendChild(fr);document.body.appendChild(fm);fm.submit()})})();</script>
       </div></section>
